@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BotFlow UA — Сайти та Telegram-боти для малого бізнесу без абонплати</title>
+  <meta
+    name="description"
+    content="Швидкі сайти-візитки, лендінги та Telegram-боти для онлайн-запису клієнтів. Усі заявки одразу приходять у Telegram і Google Таблицю, хостинг коштує $0 на місяць."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #EEF2F6;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --border: #DCE3EC;
+      --border-strong: #C4CFDD;
+
+      --sites: #0F5C4D;
+      --sites-hover: #0B473B;
+      --sites-soft: #E7F3F0;
+      --sites-border: #B8DDD3;
+
+      --bots: #136D99;
+      --bots-hover: #0E567A;
+      --bots-soft: #E8F4FA;
+      --bots-border: #B8DCEE;
+
+      --sheet-green: #146C2E;
+      --sheet-soft: #E6F4EA;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container: 1120px;
+      --transition: 150ms ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.16;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    code, .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header + unified switcher */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .site-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .site-switcher a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: color var(--transition), background-color var(--transition);
+    }
+
+    .site-switcher a:hover {
+      color: var(--ink);
+    }
+
+    .site-switcher a[aria-current="page"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 2px;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-ink:hover {
+      background: #1F2937;
+    }
+
+    .btn-sites {
+      background: var(--sites);
+      color: #FFFFFF;
+    }
+
+    .btn-sites:hover {
+      background: var(--sites-hover);
+    }
+
+    .btn-bots {
+      background: var(--bots);
+      color: #FFFFFF;
+    }
+
+    .btn-bots:hover {
+      background: var(--bots-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      background: #E5E7EB;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 20px 18px;
+    }
+
+    .mobile-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-switcher a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .mobile-switcher a[aria-current="page"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
+    .mobile-drawer-links {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-drawer-links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-facts {
+      border-left: 2px solid var(--border);
+      padding-left: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .fact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .fact-value {
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .fact-label {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 64ch;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 16.5px;
+    }
+
+    /* Directions Showcase */
+    .directions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .direction-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .direction-card.is-sites {
+      border-top: 4px solid var(--sites);
+    }
+
+    .direction-card.is-bots {
+      border-top: 4px solid var(--bots);
+    }
+
+    .preview-stage {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-stage.is-sites {
+      background: linear-gradient(180deg, #EFF7F4 0%, #FFFFFF 100%);
+    }
+
+    .preview-stage.is-bots {
+      background: linear-gradient(180deg, #ECF5FA 0%, #FFFFFF 100%);
+    }
+
+    .mini-browser {
+      background: var(--surface);
+      border: 1px solid var(--sites-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 7px;
+    }
+
+    .mini-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .mini-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .mini-site-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-site-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mini-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mini-pill.sites {
+      background: var(--sites-soft);
+      color: var(--sites);
+    }
+
+    .mini-pill.sheet {
+      background: var(--sheet-soft);
+      color: var(--sheet-green);
+    }
+
+    .mini-tg {
+      background: var(--surface);
+      border: 1px solid var(--bots-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-tg-bubble {
+      background: var(--bots-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .mini-tg-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tg-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bots);
+      background: var(--surface);
+      border: 1px solid var(--bots-border);
+      border-radius: 6px;
+      padding: 4px 9px;
+    }
+
+    .card-body {
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .card-head h3 {
+      font-size: 22px;
+    }
+
+    .card-price {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-desc {
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      margin-bottom: 16px;
+    }
+
+    .card-list {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .card-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .is-sites .card-list li::before {
+      color: var(--sites);
+    }
+
+    .is-bots .card-list li::before {
+      color: var(--bots);
+    }
+
+    .sublinks-row {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .sublinks-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .sublink-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .sublink-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Bundle Box */
+    .bundle-box {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .bundle-box h2 {
+      color: #FFFFFF;
+      font-size: clamp(24px, 3vw, 31px);
+      margin-bottom: 12px;
+    }
+
+    .bundle-box p {
+      color: #D1D5DB;
+      font-size: 16px;
+      max-width: 58ch;
+      margin-bottom: 18px;
+    }
+
+    .bundle-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bundle-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13.5px;
+      color: #F3F4F6;
+    }
+
+    .bundle-offer {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bundle-price {
+      font-family: "Manrope", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .bundle-term {
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    /* Sequential Process 1-3 */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .process-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .process-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .process-step h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .process-step p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0 36px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .bundle-box > *,
+    .bundle-offer > *,
+    .hero-grid > *,
+    .directions-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 1020px) {
+      .site-switcher,
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .directions-grid,
+      .bundle-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-facts {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 36px 0 42px;
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      .hero-facts,
+      .process-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bundle-box {
+        padding: 24px 18px;
+      }
+
+      .bundle-offer {
+        padding: 18px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .btn {
+        white-space: normal;
+        text-align: center;
+      }
+
+      .hero-actions .btn,
+      .card-actions .btn,
+      .bundle-offer .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="13" y="3" width="8" height="8" rx="1.5" />
+            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+            <path d="M13 17h8M17 13v8" />
+          </svg>
+        </span>
+        <span>BotFlow UA</span>
+      </a>
+
+      <nav class="site-switcher" aria-label="Розділи портфоліо">
+        <a data-link="hub" href="https://iplow.github.io/" aria-current="page">Головна</a>
+        <a data-link="sites" href="https://iplow.github.io/web-landing-demo/">Сайти</a>
+        <a data-link="bots" href="https://iplow.github.io/tg-booking-bot-demo/">Telegram-боти</a>
+      </nav>
+
+      <nav class="desktop-nav" aria-label="Навігація сторінкою">
+        <ul class="nav-links">
+          <li><a href="#directions">Напрями</a></li>
+          <li><a href="#bundle">Комплект</a></li>
+          <li><a href="#process">Як працюємо</a></li>
+        </ul>
+        <a class="btn btn-ink btn-sm" data-link="contact" href="https://t.me/botflow_ua" target="_blank" rel="noopener">
+          Написати в Telegram
+        </a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+        Меню
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-switcher" aria-label="Розділи портфоліо">
+        <a data-link="hub" href="https://iplow.github.io/" aria-current="page">Головна</a>
+        <a data-link="sites" href="https://iplow.github.io/web-landing-demo/">Сайти</a>
+        <a data-link="bots" href="https://iplow.github.io/tg-booking-bot-demo/">Telegram-боти</a>
+      </nav>
+      <div class="mobile-drawer-links">
+        <a href="#directions">Напрями розробки</a>
+        <a href="#bundle">Комплект: сайт і бот</a>
+        <a href="#process">Як проходить запуск</a>
+      </div>
+      <a class="btn btn-ink" style="width: 100%;" data-link="contact" href="https://t.me/botflow_ua" target="_blank" rel="noopener">
+        Написати в Telegram
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <h1>Сайти та Telegram-боти для малого бізнесу без абонплати</h1>
+          <p class="hero-lead">
+            Роблю швидкі сайти-візитки, лендінги та ботів для онлайн-запису клієнтів. Усі заявки приходять вам у Telegram і зберігаються в Google Таблиці, а хостинг коштує $0 на місяць.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="#directions">Обрати напрям</a>
+            <a class="btn btn-secondary" data-link="contact" href="https://t.me/botflow_ua" target="_blank" rel="noopener">
+              Написати в Telegram
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-facts" aria-label="Умови роботи">
+          <div class="fact-row">
+            <span class="fact-value">Хостинг $0 на місяць</span>
+            <span class="fact-label">Без щомісячної оренди серверів і конструкторів</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-value">Запуск за 1–4 дні</span>
+            <span class="fact-label">Готовий результат під ваші послуги та прайс</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-value">Оплата після перевірки</span>
+            <span class="fact-label">Спочатку дивитеся живе демо за посиланням</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="section-head">
+          <h2>Оберіть потрібний інструмент</h2>
+          <p>
+            Кожен напрям має окрему вітрину з інтерактивними прикладами: можна поклацати інтерфейс, перевірити запис клієнта та подивитися готову інтеграцію з Google Таблицею.
+          </p>
+        </div>
+
+        <div class="directions-grid">
+          <article class="direction-card is-sites">
+            <div class="preview-stage is-sites" aria-hidden="true">
+              <div class="mini-browser">
+                <div class="mini-chrome">
+                  <span class="mini-dots"><span></span><span></span><span></span></span>
+                  <span>3 живих демо-сайти</span>
+                </div>
+                <div class="mini-site-body">
+                  <span class="mini-site-title">Прайс, графік і форма заявки</span>
+                  <span class="mini-pill sites">Хостинг $0/міс</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="mini-pill sheet">Заявка у Google Таблицю</span>
+                <span class="mini-pill sites">Миттєво в Telegram</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Сайти-візитки та лендінги</h3>
+                <span class="card-price">від 2 500 грн</span>
+              </div>
+              <p class="card-desc">
+                Для бʼюті-майстрів, автосервісів, репетиторів, клінінгу та послуг, яких шукають через Instagram, Google Maps і рекламу.
+              </p>
+              <ul class="card-list">
+                <li>Оплата один раз, без підписок на Tilda, Wix чи Taplink Pro</li>
+                <li>Форми напряму надсилають заявки у ваш Telegram і Google Таблицю</li>
+                <li>Швидке завантаження з мобільного інтернету та чистий вигляд на смартфоні</li>
+              </ul>
+
+              <div class="sublinks-row">
+                <span class="sublinks-label">Демо:</span>
+                <a class="sublink-chip" data-link="demo-beauty" href="https://iplow.github.io/web-landing-demo/demos/beauty/index.html">Бʼюті-студія</a>
+                <a class="sublink-chip" data-link="demo-auto" href="https://iplow.github.io/web-landing-demo/demos/auto/index.html">Автосервіс</a>
+                <a class="sublink-chip" data-link="demo-tutor" href="https://iplow.github.io/web-landing-demo/demos/tutor/index.html">Репетитор</a>
+              </div>
+
+              <div class="card-actions">
+                <a class="btn btn-sites" data-link="sites" href="https://iplow.github.io/web-landing-demo/">
+                  Відкрити вітрину сайтів
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="direction-card is-bots">
+            <div class="preview-stage is-bots" aria-hidden="true">
+              <div class="mini-tg">
+                <div class="mini-chrome">
+                  <span>@zapis_demo_ua_bot</span>
+                  <span>Запис у 4 кроки</span>
+                </div>
+                <div class="mini-tg-bubble">
+                  Оберіть зручний час для послуги «Манікюр + гель-лак»:
+                </div>
+                <div class="mini-tg-buttons">
+                  <span class="mini-tg-btn">Завтра, 11:30</span>
+                  <span class="mini-tg-btn">Завтра, 15:00</span>
+                  <span class="mini-tg-btn">Надіслати контакт</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Telegram-боти для онлайн-запису</h3>
+                <span class="card-price">від 1 500 грн</span>
+              </div>
+              <p class="card-desc">
+                Клієнт сам обирає послугу, дату та вільний час прямо в чаті — без довгого листування в месенджерах і пропущених дзвінків.
+              </p>
+              <ul class="card-list">
+                <li>Працює на Google Apps Script + Google Таблиці без оренди сервера</li>
+                <li>Миттєво повідомляє адміністратора в Telegram про кожен запис</li>
+                <li>Інтерактивний симулятор і живий бот для тесту перед замовленням</li>
+              </ul>
+
+              <div class="sublinks-row">
+                <span class="sublinks-label">Живий тест:</span>
+                <a class="sublink-chip" data-link="demo-bot" href="https://t.me/zapis_demo_ua_bot" target="_blank" rel="noopener">
+                  @zapis_demo_ua_bot у Telegram
+                </a>
+              </div>
+
+              <div class="card-actions">
+                <a class="btn btn-bots" data-link="bots" href="https://iplow.github.io/tg-booking-bot-demo/">
+                  Відкрити вітрину ботів
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bundle">
+      <div class="container">
+        <div class="bundle-box">
+          <div>
+            <h2>Комплект «Сайт + Telegram-бот»</h2>
+            <p>
+              Сайт приймає відвідувачів із пошуку, Instagram і Google-реклами, а Telegram-бот допомагає постійним клієнтам записуватися за 15 секунд. Усі звернення з обох каналів падають в одну спільну Google Таблицю.
+            </p>
+            <div class="bundle-points">
+              <span class="bundle-tag">Лендінг або багатоблоковий сайт</span>
+              <span class="bundle-tag">Бот запису під ваш прайс</span>
+              <span class="bundle-tag">Спільна Google Таблиця</span>
+              <span class="bundle-tag">Хостинг $0/міс</span>
+            </div>
+          </div>
+
+          <div class="bundle-offer">
+            <div class="bundle-price">від 5 000 грн</div>
+            <div class="bundle-term">Запуск комплекту за 4–5 днів під ключ</div>
+            <a class="btn btn-light" data-link="contact" href="https://t.me/botflow_ua" target="_blank" rel="noopener">
+              Обговорити комплект у Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>Як відбувається запуск</h2>
+          <p>Проста послідовність без складних технічних завдань — усе налаштовую під ключ.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="process-num">1</span>
+            <h3>Короткий бриф у Telegram</h3>
+            <p>Надсилаєте назву, перелік послуг із цінами та контакти. Разом обираємо формат: сайт, бот або комплект.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">2</span>
+            <h3>Готовий макет на тест-посиланні</h3>
+            <p>За 1–4 дні збираю робочий сайт або бота під ваш бізнес. Перевіряєте тексти, кнопки та вигляд на своєму телефоні.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">3</span>
+            <h3>Підключення та оплата</h3>
+            <p>Привʼязуємо вашу Google Таблицю, Telegram-сповіщення та домен за бажанням. Передаєте оплату лише після перевірки роботи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BotFlow UA — сайти та Telegram-боти без щомісячної оплати за хостинг</span>
+      <div class="footer-links">
+        <a data-link="sites" href="https://iplow.github.io/web-landing-demo/">Сайти</a>
+        <a data-link="bots" href="https://iplow.github.io/tg-booking-bot-demo/">Telegram-боти</a>
+        <a data-link="demo-bot" href="https://t.me/zapis_demo_ua_bot" target="_blank" rel="noopener">@zapis_demo_ua_bot</a>
+        <a data-link="contact" href="https://t.me/botflow_ua" target="_blank" rel="noopener">@botflow_ua</a>
+        <a data-link="github" href="https://github.com/iplow" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const HUB_CONFIG = {
+      hubUrl: 'https://iplow.github.io/',
+      sitesUrl: 'https://iplow.github.io/web-landing-demo/',
+      botsUrl: 'https://iplow.github.io/tg-booking-bot-demo/',
+      contactUsername: 'botflow_ua',
+      demoBotUsername: 'zapis_demo_ua_bot',
+      githubProfileUrl: 'https://github.com/iplow',
+    };
+
+    (function () {
+      const cleanContact = HUB_CONFIG.contactUsername.replace(/^@/, '');
+      const cleanDemo = HUB_CONFIG.demoBotUsername.replace(/^@/, '');
+
+      document.querySelectorAll('[data-link="hub"]').forEach((el) => {
+        el.href = HUB_CONFIG.hubUrl;
+      });
+      document.querySelectorAll('[data-link="sites"]').forEach((el) => {
+        el.href = HUB_CONFIG.sitesUrl;
+      });
+      document.querySelectorAll('[data-link="bots"]').forEach((el) => {
+        el.href = HUB_CONFIG.botsUrl;
+      });
+      document.querySelectorAll('[data-link="demo-beauty"]').forEach((el) => {
+        el.href = HUB_CONFIG.sitesUrl + 'demos/beauty/index.html';
+      });
+      document.querySelectorAll('[data-link="demo-auto"]').forEach((el) => {
+        el.href = HUB_CONFIG.sitesUrl + 'demos/auto/index.html';
+      });
+      document.querySelectorAll('[data-link="demo-tutor"]').forEach((el) => {
+        el.href = HUB_CONFIG.sitesUrl + 'demos/tutor/index.html';
+      });
+      document.querySelectorAll('[data-link="contact"]').forEach((el) => {
+        el.href = 'https://t.me/' + cleanContact;
+      });
+      document.querySelectorAll('[data-link="demo-bot"]').forEach((el) => {
+        el.href = 'https://t.me/' + cleanDemo;
+      });
+      document.querySelectorAll('[data-link="github"]').forEach((el) => {
+        el.href = HUB_CONFIG.githubProfileUrl;
+      });
+
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', () => {
+          const nextOpen = mobileDrawer.hidden;
+          mobileDrawer.hidden = !nextOpen;
+          menuToggle.setAttribute('aria-expanded', String(nextOpen));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.hidden = true;
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !mobileDrawer.hidden) {
+            mobileDrawer.hidden = true;
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.focus();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
